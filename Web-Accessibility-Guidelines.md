@@ -37,7 +37,11 @@ Web accessibility depends on several components working together, including web 
 
 1. `img` element should not miss `alt` attribute with proper description.
 
-    > Random text won't work here as people with disabilities won't come to know about the image that is placed. Example: `<img src="rex.jpg" alt="a picture of Rex, the cat" />`
+    > Random text won't work here as people with disabilities won't come to know about the image that is placed. Example:
+
+    ```html
+    <img src="rex.jpg" alt="a picture of Rex, the cat" />
+    ```
 
 1. `input` element, `type` of "text", missing an associated label.
 
@@ -45,8 +49,12 @@ Web accessibility depends on several components working together, including web 
     > - Set the `for` attribute on the label element to the same value as the id attribute of the control.
     > - And/or add a `title` attribute to the `input` element.
     > - And/or create a `label` element that `contains` the input element.
-    > - Example: `<label for="firstname">First name:</label>`
-`<input type="text" name="firstname" id="firstname" tabindex="1" />`
+    > - Example:
+
+    ```html
+    <label for="firstname">First name:</label>
+    <input type="text" name="firstname" id="firstname" tabindex="1" />
+    ```
 
 1. Add text to the `label` element.
 
@@ -61,15 +69,30 @@ Web accessibility depends on several components working together, including web 
 
 1. Instruction inside the label
 
-    > `<label for="mobile"> Mobile: <input type="text" id="mobile"> <span>Include 10 Digit Mobile Numberff</span> </label>`
+    ```html
+    <label for="mobile">
+        Mobile: <input type="text" id="mobile"/>
+        <span>Include 10 Digit Mobile Number</span>
+    </label>
+    ```
 
 1. Instructions using [`area-describedby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-describedby_attribute)
 
-    > `<label for="mobile"> Mobile: <input type="text" id="mobile" area-describedby="instruction"> <span id="instruction">Include 10 Digit Mobile Number</span> </label>`
+    ```html
+    <label for="mobile">
+        Mobile: <input type="text" id="mobile" area-describedby="instruction">
+        <span id="instruction">Include 10 Digit Mobile Number</span>
+    </label>
+    ```
 
 1. Instructions using [`area-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-labelledby_attribute)
 
-    > `<label for="mobile" id="userMobile"> Mobile: <input type="text" id="mobile" area-labelledby="userMobile instruction"> <span id="instruction">Include 10 Digit Mobile Number</span> </label>`
+    ```html
+    <label for="mobile" id="userMobile">
+        Mobile: <input type="text" id="mobile" area-labelledby="userMobile instruction"/>
+        <span id="instruction">Include 10 Digit Mobile Number</span>
+    </label>
+    ```
 
 ### Handling Error messages in Form Validation
 
