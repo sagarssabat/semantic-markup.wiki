@@ -65,11 +65,11 @@ Web accessibility depends on several components working together, including web 
 
 1. Instructions using [`area-describedby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-describedby_attribute)
 
-    > `<label for="mobile"> Mobile: <input type="text" id="mobile" area-describedby="instruction"> <span id="instruction">Include 10 Digit Mobile Numberff</span> </label>`
+    > `<label for="mobile"> Mobile: <input type="text" id="mobile" area-describedby="instruction"> <span id="instruction">Include 10 Digit Mobile Number</span> </label>`
 
 1. Instructions using [`area-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-labelledby_attribute)
 
-    `<label for="mobile" id="userMobile"><br/> Mobile: <input type="text" id="mobile" area-labelledby="userMobile instruction"><br/> <span id="instruction">Include 10 Digit Mobile Numberff</span> </label>`
+    > `<label for="mobile" id="userMobile"> Mobile: <input type="text" id="mobile" area-labelledby="userMobile instruction"> <span id="instruction">Include 10 Digit Mobile Number</span> </label>`
 
 ### Handling Error messages in Form Validation
 
