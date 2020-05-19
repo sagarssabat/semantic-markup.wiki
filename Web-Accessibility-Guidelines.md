@@ -1,6 +1,6 @@
 # About Web Accessibility
 
-It is important that the Web be accessible to everyone in order to provide equal access and equal opportunity to people with disabilities. An accessible Web can help people with disabilities participate more actively in society.
+The Web must be accessible to everyone to provide equal access and equal opportunity to people with disabilities. An accessible Web can help people with disabilities participate more actively in society.
 
 ## Making Web Accessible
 
@@ -103,6 +103,65 @@ Web accessibility depends on several components working together, including web 
 
 2. on-submit form field errors
 
-    - An error message should appear at the top of the form alerting users that there are errors. Focus must be taken to this error message.
+    - An error message should appear at the top of the form alerting users that there are errors. The focus must be taken to this error message.
 
     - The error message should list all the errors and they should be listed in the order that they occur.
+
+### What is ARIA and why use it
+
+[ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) is an abbreviation for Accessible Rich Internet Applications.
+
+ARIA allows web developers to apply specific HTML attributes to HTML elements. These ARIA attributes don't modify the appearance or the behavior of any HTML elements.
+However, they do the following for assistive technologies only:
+
+1. They add additional meaning to HTML elements.
+
+1. It can modify the existing meaning of HTML elements.
+
+1. Add additional labeling or descriptions to HTML elements.
+
+1. Establish relationships between HTML elements.
+
+1. They can inform assistive technologies that updates have occurred within specific areas of an HTML page.
+
+### Importance of Role, States, and Properties in ARIA
+
+ARIA is just a series of HTML attributes, which are classified as either role,
+
+1. Role attributes allow developers to inform assistive technologies what type of widget it is.
+
+    ```html
+    <ul role="menu">
+        <li>...</li>
+    <ul>
+    ```
+
+    The above example indicates a widget has been defined using the role of Menu.
+
+1. State attributes allow us to inform assistive technologies of what the current state of the widget is.
+
+    ```html
+    <div role="radiogroup">
+        <input id="weekly" area-disabled="true" type="radio"><label for="weekly">Weekly</label>
+        <input id="monthly" area-checked="true" type="radio"><label for="monthly">Monthly</label>
+    </div>
+    ```
+
+    The above example indicates, the first `input` element has an attribute that informs assistive technologies that the element is disabled, whereas the second element has an attribute that informs assistive technologies that the element is in a checked state.
+
+1. Property attributes allow us to inform assistive technologies the purpose of the element, or whether it has a relationship to another element.
+
+    ```html
+    <input area-describedby="format">
+    <span id="format">(must be mm/dd/yyyy)</span>
+    ```
+
+    In the example above, the ARIA described-by attribute establishes a relationship between the input element and the additional content inside the span element.
+
+    ```html
+    <button aria-label="Close and return to balance">
+        Close
+    </button>
+    ```
+
+    In the example above, the button element has been given additional information for assistive technologies only.
